@@ -1,8 +1,15 @@
 body {
-  margin: 0;
   font-family: Arial, sans-serif;
   background: #faf6ea;
   color: #4a4a4a;
+}
+
+.form-container {
+  padding: 20px 50px; 
+}
+
+.task-board {
+  padding: 20px 40px; 
 }
 
 /*  Шапка  */
@@ -21,14 +28,13 @@ body {
 
 .main {
   padding: 20px 40px;
-  }
-  
+}
 
 /* Форма добавления  */
 .add-task-form {
   background: #fff;
   padding: 20px;
-  margin: 10px 20px;
+  margin: 10px;
   width: 100%;
   max-width: 400px;
   border-radius: 10px;
@@ -97,12 +103,12 @@ body {
   padding: 6px 14px;
   border-radius: 6px;
   margin: 0 auto 15px auto;
-  display: inline-block; 
+  display: inline-block;
   text-align: center;
 }
 
 .header_backlog {
-  background: #FFd8be;
+  background: #ffd8be;
   color: #4a4a4a;
 }
 
@@ -121,6 +127,13 @@ body {
   color: #8b0000;
 }
 
+/* Списки задач */
+.tasks_list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
 /* Задачи */
 .tasks_item {
   background: white;
@@ -128,24 +141,23 @@ body {
   margin-bottom: 12px;
   border-radius: 6px;
   font-size: 14px;
-  border-left: 6px solid transparent; 
+  border-left: 6px solid transparent;
 }
 
-
 .tasks_backlog {
-  border-left-color: #4a4a4a; 
+  border-left-color: #4a4a4a;
 }
 
 .tasks_pending {
-  border-left-color: #00695c; 
+  border-left-color: #00695c;
 }
 
 .tasks_complited {
-  border-left-color: #2e7d32; 
+  border-left-color: #2e7d32;
 }
 
 .tasks_cart {
-  border-left-color: #8b0000; 
+  border-left-color: #8b0000;
 }
 
 /* Кнопка удалить */
@@ -164,4 +176,3 @@ body {
 .tasks_clear-button:hover {
   background: #c0392b;
 }
-

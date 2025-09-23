@@ -1,63 +1,22 @@
 <!DOCTYPE html>
-<html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    
-    <title>Список задач</title>
-  </head>
-  <body class="body">
-    <header>
-      <div class="header">
-        <h1 class="title">Список задач</h1>
-      </div>
-    </header>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Юсупова Азалия</title>
+  <link rel="stylesheet" href="style/styles/normalize.css">
+  <link rel="stylesheet" href="style/styles/style.css">
 
-    <main class="main">
-          <form class="add-task-form">
-            <h2 class="add-task-form_title">Новая задача</h2>
-            <div class="add-task-form_row"></div>
-            <input
-            type="text"
-            placeholder="Название задачи..."
-            class="add-task-form_input"
-            />
-            <input type="submit" value="+ Добавить" class="add-task-form_submit" />
-        </form>
-        
-        <div class="table">
-          <div class="column">
-            <div class="header_item header_backlog">Бэклог</div>
-            <div class="tasks_item tasks_backlog">Выучить JS</div>
-            <div class="tasks_item tasks_backlog">Выучить React</div>
-            <div class="tasks_item tasks_backlog">Сделать домашку</div>
-          </div>
-          
-          <div class="column">
-            <div class="header_item header_pending">В процессе</div>
-            <div class="tasks_item tasks_pending">Выпить смузи</div>
-            <div class="tasks_item tasks_pending">Попить воды</div>
-          </div>
-          
-          <div class="column">
-            <div class="header_item header_complited">Готово</div>
-            <div class="tasks_item tasks_complited">Позвонить маме</div>
-            <div class="tasks_item tasks_complited">Погладить кота</div>
-          </div>
-          
-          <div class="column">
-            <div class="header_item header_cart">Корзина</div>
-            <div class="tasks_item tasks_cart">Сходить погулять</div>
-            <div class="tasks_item tasks_cart">Прочитать Войну и Мир</div>
-            <button id="button" class="tasks_clear-button">
-               ⨉ Очистить
-              </button>
-            </div>
-          </div>
-        </main>
+</head>
+<body>
+  <section class="app">
+    <header></header>
+    <main>
+      <section class="form-container"></section>
+      <section class="task-board"></section>
+    </main>
+  </section>
 
-    <script src="script.js"></script>
-  </body>
+  <script type="module" src="src/main.js"></script>
+</body>
 </html>
