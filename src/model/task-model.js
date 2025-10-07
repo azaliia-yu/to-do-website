@@ -1,9 +1,9 @@
 import { tasks } from '../mock/task.js'
 
-export default class TasksModel {
-    #boardtasks = tasks;
-    
-    getTasks(){
-        return this.#boardtasks;
+export default class TaskModel{
+    #boardTasks = tasks;
+
+    get tasks(){
+        return this.#boardTasks;
     }
 }
