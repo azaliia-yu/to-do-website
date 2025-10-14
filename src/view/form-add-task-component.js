@@ -9,6 +9,7 @@ function createFormAddTaskComponentTemplate() {
         <div class="add-task-form_row"></div>
         <input
           type="text"
+          id = "add-task"
           placeholder="Название задачи..."
           class="add-task-form_input"
         />
@@ -22,13 +23,20 @@ function createFormAddTaskComponentTemplate() {
       );
 }
 
-export default class FormAddTaskComponent extends AbstractComponent {
-  constructor(){
+export default class FormComponent extends AbstractComponent{
+  #handleClick = null 
+  constructor({onClick}){
     super();
+    this.#handleClick = onClick;
+    this.element.addEventListener('submit', this.#clickHandler);
   }
 
-  get template() {
-    return createFormAddTaskComponentTemplate();
+  get template(){
+        return createFormAddTaskComponentTemplate();
   }
 
+  #clickHandler = (evt) => {
+    evt.preventDefault();
+    this.#handleClick();
+  };
 }

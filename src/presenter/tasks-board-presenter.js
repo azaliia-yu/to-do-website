@@ -7,21 +7,22 @@ import { render } from '../framework/render.js';
 import { Status, StatusLabel } from '../const.js';
 
 export default class TasksBoardPresenter {
-  #tasksBoardComponent = new TaskBoardComponent();
+  #tasksBoardComponent = null;
   #boardContainer = null;
   #tasksModel = null;
-  #boardTasks = [];
 
   constructor({ boardContainer, tasksModel }) {
     this.#boardContainer = boardContainer;
     this.#tasksModel = tasksModel;
+    this.#tasksModel.addObserver(this.#handleModelChange.bind(this));
   }
 
   init() {
-    // получаем задачи
-    this.#boardTasks = [...this.#tasksModel.tasks];
+    // очищаем контейнер
+    this.#clearBoard();
 
-    // рендерим общую доску
+    // создаём новый экземпляр доски
+    this.#tasksBoardComponent = new TaskBoardComponent();
     render(this.#tasksBoardComponent, this.#boardContainer);
 
     // создаём список колонок
@@ -43,7 +44,7 @@ export default class TasksBoardPresenter {
     const listComponent = new TaskListComponent({ status, label });
     render(listComponent, this.#tasksBoardComponent.element);
 
-    const tasks = this.#boardTasks.filter((task) => task.status === status);
+    const tasks = this.#tasksModel.tasks.filter((task) => task.status === status);
     const tasksContainer = listComponent.element.querySelector('.tasks_list');
 
     if (tasks.length === 0) {
@@ -57,6 +58,15 @@ export default class TasksBoardPresenter {
     }
   }
 
+  // создаем задачу
+  createTask() {
+    const input = document.getElementById('add-task');
+    const taskTitle = input.value.trim();
+    if (!taskTitle) return;
+    this.#tasksModel.addTask(taskTitle);
+    input.value = '';
+  }
+
   // функция отрисовки одной задачи
   #renderTask(task, container) {
     const taskComponent = new TaskComponent({ task });
@@ -65,13 +75,39 @@ export default class TasksBoardPresenter {
 
   // функция отрисовки кнопки очистки
   #renderClearButton(container) {
-    const button = new ClearButtonComponent();
-    render(button, container);
+  const cartTasks = this.#tasksModel.getTasksByStatus(Status.CART);
+
+  const clearButton = new ClearButtonComponent({
+    onClick: () => {
+      this.clearBucket();
+      clearButton.element.disabled = true;  // отключаем кнопку сразу после очистки
+    }
+  });
+
+  if (cartTasks.length === 0) {
+    clearButton.element.disabled = true; // если корзина изначально пуста
   }
+
+  render(clearButton, container);
+}
+
 
   // функция отрисовки заглушки
   #renderPlug(container) {
     const plug = new PlugComponent();
     render(plug, container);
+  }
+
+  clearBucket() {
+    this.#tasksModel.clearBucket();
+  }
+
+  // при изменении модели пересоздаём всю доску
+  #handleModelChange() {
+    this.init();
+  }
+
+  #clearBoard() {
+    this.#boardContainer.innerHTML = ''; // очищаем контейнер
   }
 }

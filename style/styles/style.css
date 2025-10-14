@@ -191,3 +191,26 @@ ul.tasks_list {
 .tasks_clear-button:hover {
   background: #c0392b;
 }
+
+/* Кнопка очистки */
+.tasks_clear-button {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.tasks_clear-button:hover:not(:disabled) {
+  background: #c0392b; /* темнее при наведении */
+}
+
+.tasks_clear-button:disabled {
+  background: #a5a5a5;      /* тёмно-серый */
+  cursor: not-allowed;
+  opacity: 0.8;            /* чуть менее яркая */
+}
