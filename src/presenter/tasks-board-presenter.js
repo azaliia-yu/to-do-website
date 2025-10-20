@@ -40,23 +40,35 @@ export default class TasksBoardPresenter {
   }
 
   // функция отрисовки списка задач
-  #renderTasksList(status, label) {
-    const listComponent = new TaskListComponent({ status, label });
-    render(listComponent, this.#tasksBoardComponent.element);
+ #renderTasksList(status, label) {
+  const listComponent = new TaskListComponent({
+    status,
+    label,
+    onTaskDrop: this.#handleTaskDrop.bind(this),
+  });
 
-    const tasks = this.#tasksModel.tasks.filter((task) => task.status === status);
-    const tasksContainer = listComponent.element.querySelector('.tasks_list');
+  render(listComponent, this.#tasksBoardComponent.element);
 
-    if (tasks.length === 0) {
-      this.#renderPlug(tasksContainer);
-    } else {
-      tasks.forEach((task) => this.#renderTask(task, tasksContainer));
-    }
+  const tasks = this.#tasksModel.tasks.filter((task) => task.status === status);
+  const tasksContainer = listComponent.element.querySelector('.tasks_list');
 
-    if (status === Status.CART) {
-      this.#renderClearButton(listComponent.element);
-    }
+  if (tasks.length === 0) {
+    this.#renderPlug(tasksContainer);
+  } else {
+    tasks.forEach((task) => this.#renderTask(task, tasksContainer));
   }
+
+  if (status === Status.CART) {
+    this.#renderClearButton(listComponent.element);
+  }
+}
+
+
+
+  
+    #handleTaskDrop(taskId, newStatus){
+      this.#tasksModel.updateTaskStatus(taskId, newStatus)
+    }
 
   // создаем задачу
   createTask() {
@@ -91,7 +103,6 @@ export default class TasksBoardPresenter {
   render(clearButton, container);
 }
 
-
   // функция отрисовки заглушки
   #renderPlug(container) {
     const plug = new PlugComponent();
@@ -110,4 +121,6 @@ export default class TasksBoardPresenter {
   #clearBoard() {
     this.#boardContainer.innerHTML = ''; // очищаем контейнер
   }
+
+  
 }

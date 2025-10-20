@@ -14,7 +14,7 @@ export const tasks = [
     title : "Сделать домашку",
     status: "backlog",
 },
-/*{
+{
     id: "4",
     title : "Выпить смузи",
     status: "pending",
@@ -23,7 +23,7 @@ export const tasks = [
     id: "5",
     title : "Попить воды",
     status: "pending",
-},*/
+},
 {
     id: "6",
     title : "Позвонить маме",
